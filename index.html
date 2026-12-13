@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Liquid Glass Wallpaper Generator</title>
+<style>body{font-family:system-ui;margin:0;background:#111;color:#eee;text-align:center}canvas{width:min(90vw,360px);border-radius:24px;margin:16px}button,select{font-size:16px;padding:10px 18px;margin:4px;border-radius:999px;border:0}</style></head>
+<body><h1>Liquid Glass Wallpaper</h1>
+<select id="theme"><option value="ice">Ice White</option><option value="blue">Glacier Blue</option><option value="black">Deep Black</option></select>
+<button onclick="draw()">Randomize</button><button onclick="dl()">Download PNG</button><br>
+<canvas id="c" width="1152" height="2048"></canvas>
+<script>
+const themes={ice:['#f4f8ff','#cfe4ff','#ffffff'],blue:['#7fc4ff','#2b6cff','#dff3ff'],black:['#05070d','#1b2a4a','#3d5a99']};
+function draw(){const x=document.getElementById('c').getContext('2d'),t=themes[document.getElementById('theme').value];
+const g=x.createLinearGradient(0,0,0,2048);g.addColorStop(0,t[0]);g.addColorStop(1,t[1]);x.fillStyle=g;x.fillRect(0,0,1152,2048);
+for(let i=0;i<14;i++){const r=120+Math.random()*360,cx=Math.random()*1152,cy=500+Math.random()*1500;
+const rg=x.createRadialGradient(cx-r/3,cy-r/3,10,cx,cy,r);rg.addColorStop(0,'rgba(255,255,255,.85)');rg.addColorStop(.6,t[2]+'55');rg.addColorStop(1,'rgba(255,255,255,0)');
+x.fillStyle=rg;x.beginPath();x.ellipse(cx,cy,r,r*.72,Math.random(),0,7);x.fill();
+x.strokeStyle='rgba(255,255,255,.5)';x.lineWidth=3;x.stroke();}}
+function dl(){const a=document.createElement('a');a.download='liquid-glass-wallpaper.png';a.href=document.getElementById('c').toDataURL('image/png');a.click();}
+draw();
+</script></body></html>
